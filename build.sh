@@ -75,6 +75,6 @@ if [ "$MODE" = "--release" ]; then
   mkdir -p dist
   ZIP="dist/Brighter-$VERSION.zip"
   rm -f "$ZIP"
-  ditto -c -k --keepParent "$APP" "$ZIP"
-  shasum -a 256 "$ZIP" | tee "$ZIP.sha256"
+  ditto -c -k --norsrc --noextattr --noqtn --keepParent "$APP" "$ZIP"
+  (cd dist && shasum -a 256 "Brighter-$VERSION.zip" | tee "Brighter-$VERSION.zip.sha256")
 fi
