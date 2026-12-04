@@ -1,0 +1,23 @@
+name: Mac report
+description: Tell us how Brighter works (or doesn't) on your Mac
+labels: ["mac-report"]
+body:
+  - type: input
+    id: model
+    attributes: { label: Mac model and chip, placeholder: "MacBook Pro 16-inch, M3 Max" }
+    validations: { required: true }
+  - type: input
+    id: macos
+    attributes: { label: macOS version, placeholder: "macOS 15.2" }
+    validations: { required: true }
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options: ["Works: screen gets brighter", "Pop-up shows but screen doesn't get brighter", "Nothing happens past 100%", "Says Not supported", "Other"]
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and log
+      description: "Output of: log show --last 5m --predicate 'subsystem == \"io.github.abstrekt.brighter\"' --info"

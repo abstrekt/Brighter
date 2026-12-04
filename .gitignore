@@ -1,0 +1,10 @@
+# Build output
+Brighter.app/
+.build/
+dist/
+build.log
+.DS_Store
+# Local working notes (not published)
+HANDOVER.md
+DECISIONS.md
+LAUNCH.md
